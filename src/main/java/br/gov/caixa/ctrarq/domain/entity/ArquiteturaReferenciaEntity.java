@@ -1,5 +1,6 @@
 package br.gov.caixa.ctrarq.domain.entity;
 
+import br.gov.caixa.ctrarq.domain.enums.StatusArquitetura;
 import jakarta.persistence.*;
 
 import java.util.Date;
@@ -17,12 +18,18 @@ public class ArquiteturaReferenciaEntity {
 
     private String descricao;
 
+    @Column(name="tipoArquitetura")
     private String tipoArquitetura;
 
     @Enumerated(EnumType.ORDINAL)
-    private String status;
+    private StatusArquitetura status;
 
-    //private List<> tecnologiasRecomendadas;
+    @ManyToMany
+    @JoinTable(
+            name="ArquiteturaTecnologia",
+            joinColumns = @JoinColumns(name )
+    )
+    private List<> tecnologiasRecomendadas;
     private Date dataCriacao;
     private Date dataAtualizacao;
 

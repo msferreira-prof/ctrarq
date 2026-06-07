@@ -7,12 +7,12 @@ import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 
 @Entity
-public class ClassificacaoArquitetural {
+public class ClassificacaoArquiteturalEntity {
     @Id
     private Long id;
 
     @ManyToOne
-    private Sistema sistema;
+    private SistemaEntity sistemaEntity;
 
     @ManyToOne
     private ArquiteturaReferenciaEntity arquiteturaReferenciaEntity;
@@ -22,14 +22,14 @@ public class ClassificacaoArquitetural {
     private String responsavelAvaliacao;
     private LocalDateTime dataAvaliacao;
 
-    public ClassificacaoArquitetural() {}
+    public ClassificacaoArquiteturalEntity() {}
 
-    public ClassificacaoArquitetural(Long id, Sistema sistema,
-                                     ArquiteturaReferenciaEntity arquiteturaReferenciaEntity,
-                                     // NivelAderencia nivelAderencia,
-                                     String justificativa, String responsavelAvaliacao,
-                                     LocalDateTime dataAvaliacao) {
-            this.sistema = sistema;
+    public ClassificacaoArquiteturalEntity(Long id, SistemaEntity sistemaEntity,
+                                           ArquiteturaReferenciaEntity arquiteturaReferenciaEntity,
+                                           // NivelAderencia nivelAderencia,
+                                           String justificativa, String responsavelAvaliacao,
+                                           LocalDateTime dataAvaliacao) {
+            this.sistemaEntity = sistemaEntity;
             this.arquiteturaReferenciaEntity = arquiteturaReferenciaEntity;
             // this.nivelAderencia = nivelAderencia;
             this.justificativa = justificativa;
@@ -45,12 +45,12 @@ public class ClassificacaoArquitetural {
         this.id = id;
     }
 
-    public Sistema getSistema() {
-        return sistema;
+    public SistemaEntity getSistema() {
+        return sistemaEntity;
     }
 
-    public void setSistema(Sistema sistema) {
-        this.sistema = sistema;
+    public void setSistema(SistemaEntity sistemaEntity) {
+        this.sistemaEntity = sistemaEntity;
     }
 
     public ArquiteturaReferenciaEntity getArquiteturaReferencia() {

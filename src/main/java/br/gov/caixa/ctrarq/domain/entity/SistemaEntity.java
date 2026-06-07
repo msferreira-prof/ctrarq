@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import java.time.LocalDateTime;
 
 @Entity
-public class Sistema {
+public class SistemaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,10 +25,10 @@ public class Sistema {
     private LocalDateTime dataCriacao;
     private LocalDateTime dataAtualizacao;
 
-    public Sistema() {
+    public SistemaEntity() {
     }
 
-    public Sistema(String nome, String sigla, String areaResponsavel, String criticidade, String codigoArquitetura, Long id) {
+    public SistemaEntity(String nome, String sigla, String areaResponsavel, String criticidade, String codigoArquitetura, Long id) {
         this.nome = nome;
         this.sigla = sigla;
         this.areaResponsavel = areaResponsavel;

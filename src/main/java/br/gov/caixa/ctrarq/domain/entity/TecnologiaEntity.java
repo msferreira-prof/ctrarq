@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Tecnologia {
+public class TecnologiaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,7 +15,7 @@ public class Tecnologia {
     private String categoria;
     private String versao;
     private String situacao;
-    private String observacao;
+    private String observacoes;
 
 
 }
