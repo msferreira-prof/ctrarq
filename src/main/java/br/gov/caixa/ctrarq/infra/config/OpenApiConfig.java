@@ -1,4 +1,4 @@
-package br.gov.caixa.ctrarq.infrastructure.config;
+package br.gov.caixa.ctrarq.infra.config;
 
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.ApplicationPath;

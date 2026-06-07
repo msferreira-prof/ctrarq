@@ -1,40 +1,55 @@
 package br.gov.caixa.ctrarq.domain.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
 @Entity
-public class SistemaEntity {
+@Table(name = "Sistema_Corporativo")
+public class SistemaCorporativoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
     private String nome;
-    private String sigla;
-    private String areaResponsavel;
-    private String criticidade;
 
-    // criticidade (ALTA, MEDIA, BAIXA)
-    private String status;
-    private String codigoArquitetura;
+    @Column(nullable = false, unique = true)
+    private String sigla;
+
+    @Column(name = "area_responsavel" )
+    private String areaResponsavel;
+
+    @ManyToOne
+    @JoinColumn(name = "criticidade", nullable = false)
+    private CriticidadeEntity criticidade;
+
+    @ManyToOne
+    @JoinColumn(name = "status", nullable = false)
+    private StatusSistemaEntity status;
+
+    @ManyToOne
+    @JoinColumn(name = "arquitetura_atual", nullable = false)
+    private ArquiteturaReferenciaEntity arquitetura;
+
+    @Column(name = "data_criacao", nullable = false)
     private LocalDateTime dataCriacao;
+
+    @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
 
-    public SistemaEntity() {
+
+    public SistemaCorporativoEntity() {
     }
 
-    public SistemaEntity(String nome, String sigla, String areaResponsavel, String criticidade, String codigoArquitetura, Long id) {
+    public SistemaCorporativoEntity(String nome, String sigla, String areaResponsavel, CriticidadeEntity criticidade, StatusSistemaEntity status, ArquiteturaReferenciaEntity arquitetura) {
         this.nome = nome;
         this.sigla = sigla;
         this.areaResponsavel = areaResponsavel;
         this.criticidade = criticidade;
-        this.codigoArquitetura = codigoArquitetura;
-        this.id = id;
+        this.status = status;
+        this.arquitetura = arquitetura;
     }
 
     public Long getId() {
@@ -69,28 +84,28 @@ public class SistemaEntity {
         this.areaResponsavel = areaResponsavel;
     }
 
-    public String getCriticidade() {
+    public CriticidadeEntity getCriticidade() {
         return criticidade;
     }
 
-    public void setCriticidade(String criticidade) {
+    public void setCriticidade(CriticidadeEntity criticidade) {
         this.criticidade = criticidade;
     }
 
-    public String getStatus() {
+    public StatusSistemaEntity getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(StatusSistemaEntity status) {
         this.status = status;
     }
 
-    public String getCodigoArquitetura() {
-        return codigoArquitetura;
+    public ArquiteturaReferenciaEntity getArquitetura() {
+        return arquitetura;
     }
 
-    public void setCodigoArquitetura(String codigoArquitetura) {
-        this.codigoArquitetura = codigoArquitetura;
+    public void setCodigoArquitetura(ArquiteturaReferenciaEntity arquitetura) {
+        this.arquitetura = arquitetura;
     }
 
     public LocalDateTime getDataCriacao() {

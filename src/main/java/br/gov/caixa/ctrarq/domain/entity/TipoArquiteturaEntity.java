@@ -3,13 +3,13 @@ package br.gov.caixa.ctrarq.domain.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "TipoArquitetura")
+@Table(name = "Tipo_Arquitetura")
 public class TipoArquiteturaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id")
-    public Long id;
+    public Integer id;
 
     @Column(name="descricao", nullable = false, unique = true)
     public String descricao;
@@ -20,11 +20,11 @@ public class TipoArquiteturaEntity {
         this.descricao = descricao;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

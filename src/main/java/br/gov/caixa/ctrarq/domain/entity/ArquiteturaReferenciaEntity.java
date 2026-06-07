@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 import java.util.Date;
 
 @Entity
-@Table(name = "ArquiteturaReferencia")
+@Table(name = "Arquitetura_Referencia")
 public class ArquiteturaReferenciaEntity {
 
     @Id
@@ -18,22 +18,37 @@ public class ArquiteturaReferenciaEntity {
 
     private String descricao;
 
-    @Column(name="tipoArquitetura")
-    private String tipoArquitetura;
+    @ManyToOne
+    @JoinColumn(name = "tipo_arquitetura", nullable = false)
+    private TipoArquiteturaEntity tipoArquitetura;
 
-    @Enumerated(EnumType.ORDINAL)
-    private StatusArquitetura status;
+    @ManyToOne
+    @JoinColumn(name = "status", nullable = false)
+    private StatusArquiteturaEntity status;
 
-    @ManyToMany
-    @JoinTable(
-            name="ArquiteturaTecnologia",
-            joinColumns = @JoinColumns(name )
-    )
-    private List<> tecnologiasRecomendadas;
+//W   @ManyToMany
+//    @JoinTable(
+//            name="ArquiteturaTecnologia",
+//            joinColumns = @JoinColumns(name )
+//    )
+//    private List<> tecnologiasRecomendadas;
+
+    @Column(name = "data_criacao", nullable = false)
     private Date dataCriacao;
+
+    @Column(name = "data_atualizacao")
     private Date dataAtualizacao;
 
     public ArquiteturaReferenciaEntity() {}
+
+    public ArquiteturaReferenciaEntity(String nome, String descricao, TipoArquiteturaEntity tipoArquitetura, StatusArquiteturaEntity status, Date dataCriacao, Date dataAtualizacao) {
+        this.nome = nome;
+        this.descricao = descricao;
+        this.tipoArquitetura = tipoArquitetura;
+        this.status = status;
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
+    }
 
     public Long getId() {
         return id;
@@ -59,19 +74,19 @@ public class ArquiteturaReferenciaEntity {
         this.descricao = descricao;
     }
 
-    public String getTipoArquitetura() {
+    public TipoArquiteturaEntity getTipoArquitetura() {
         return tipoArquitetura;
     }
 
-    public void setTipoArquitetura(String tipoArquitetura) {
+    public void setTipoArquitetura(TipoArquiteturaEntity tipoArquitetura) {
         this.tipoArquitetura = tipoArquitetura;
     }
 
-    public String getStatus() {
+    public StatusArquiteturaEntity getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(StatusArquiteturaEntity status) {
         this.status = status;
     }
 

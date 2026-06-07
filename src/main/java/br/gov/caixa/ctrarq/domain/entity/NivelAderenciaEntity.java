@@ -3,12 +3,12 @@ package br.gov.caixa.ctrarq.domain.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "NivelAderencia")
+@Table(name = "Nivel_Aderencia")
 public class NivelAderenciaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name="id")
-    public Long id;
+    public Integer id;
 
     @Column(name="descricao", nullable = false, unique = true)
     public String descricao;
@@ -19,11 +19,11 @@ public class NivelAderenciaEntity {
         this.descricao = descricao;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

@@ -1,4 +1,4 @@
-package br.gov.caixa.ctrarq.infrastructure.handler;
+package br.gov.caixa.ctrarq.infra.handler;
 
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.core.MediaType;
