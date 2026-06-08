@@ -1,11 +1,11 @@
-package br.gov.caixa.ctrarq.infra.handler;
+package br.gov.caixa.ctrarq.infrastructure.handler;
 
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
 
-import br.gov.caixa.ctrarq.dto.ApiResponse;
+import br.gov.caixa.ctrarq.application.dto.ApiResponse;
 
 public class GlobalExceptionHandler{
 

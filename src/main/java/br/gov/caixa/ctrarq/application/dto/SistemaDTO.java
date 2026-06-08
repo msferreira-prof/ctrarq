@@ -1,4 +1,4 @@
-package br.gov.caixa.ctrarq.dto;
+package br.gov.caixa.ctrarq.application.dto;
 
 import java.time.LocalDateTime;
 

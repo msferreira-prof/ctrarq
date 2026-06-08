@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name = "Criticidade")
 public class CriticidadeEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id")
     public Integer id;
 

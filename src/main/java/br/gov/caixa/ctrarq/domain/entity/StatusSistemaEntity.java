@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name="Status_Sistema")
 public class StatusSistemaEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id")
     public Integer id;
 

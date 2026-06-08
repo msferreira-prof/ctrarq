@@ -28,15 +28,20 @@ public class TecnologiaEntity {
     @Column(length = 400)
     private String observacoes;
 
+    @OneToMany(mappedBy = "tecnologia")
+    private List<ArquiteturaTecnologiaEntity> arquiteturas;
+
+
     public TecnologiaEntity() {
     }
 
-    public TecnologiaEntity(String nome, CategoriaTecnologiaEntity categoriaa, String versao, SituacaoUsoTecnologiaEntity situacaoUso, String observacoes) {
+    public TecnologiaEntity(String nome, CategoriaTecnologiaEntity categoriaa, String versao, SituacaoUsoTecnologiaEntity situacaoUso, String observacoes, List<ArquiteturaTecnologiaEntity> arquiteturas) {
         this.nome = nome;
         this.categoria = categoriaa;
         this.versao = versao;
         this.situacaoUso = situacaoUso;
         this.observacoes = observacoes;
+        this.arquiteturas = arquiteturas;
     }
 
     public Integer getId() {
@@ -85,5 +90,21 @@ public class TecnologiaEntity {
 
     public void setObservacoes(String observacoes) {
         this.observacoes = observacoes;
+    }
+
+    public CategoriaTecnologiaEntity getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaTecnologiaEntity categoria) {
+        this.categoria = categoria;
+    }
+
+    public List<ArquiteturaTecnologiaEntity> getArquiteturas() {
+        return arquiteturas;
+    }
+
+    public void setArquiteturas(List<ArquiteturaTecnologiaEntity> arquiteturas) {
+        this.arquiteturas = arquiteturas;
     }
 }

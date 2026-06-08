@@ -3,7 +3,9 @@ package br.gov.caixa.ctrarq.domain.entity;
 import br.gov.caixa.ctrarq.domain.enums.StatusArquitetura;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(name = "Arquitetura_Referencia")
@@ -26,28 +28,25 @@ public class ArquiteturaReferenciaEntity {
     @JoinColumn(name = "status", nullable = false)
     private StatusArquiteturaEntity status;
 
-//W   @ManyToMany
-//    @JoinTable(
-//            name="ArquiteturaTecnologia",
-//            joinColumns = @JoinColumns(name )
-//    )
-//    private List<> tecnologiasRecomendadas;
-
     @Column(name = "data_criacao", nullable = false)
     private Date dataCriacao;
 
     @Column(name = "data_atualizacao")
     private Date dataAtualizacao;
 
+    @OneToMany(mappedBy = "arquitetura")
+    private List<ArquiteturaTecnologiaEntity> tecnologiasRecomendadas;
+
     public ArquiteturaReferenciaEntity() {}
 
-    public ArquiteturaReferenciaEntity(String nome, String descricao, TipoArquiteturaEntity tipoArquitetura, StatusArquiteturaEntity status, Date dataCriacao, Date dataAtualizacao) {
+    public ArquiteturaReferenciaEntity(String nome, String descricao, TipoArquiteturaEntity tipoArquitetura, StatusArquiteturaEntity status, Date dataCriacao, Date dataAtualizacao, List<ArquiteturaTecnologiaEntity> arquiteturasRecomendadas) {
         this.nome = nome;
         this.descricao = descricao;
         this.tipoArquitetura = tipoArquitetura;
         this.status = status;
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
+        this.tecnologiasRecomendadas = arquiteturasRecomendadas;
     }
 
     public Long getId() {
@@ -104,5 +103,13 @@ public class ArquiteturaReferenciaEntity {
 
     public void setDataAtualizacao(Date dataAtualizacao) {
         this.dataAtualizacao = dataAtualizacao;
+    }
+
+    public List<ArquiteturaTecnologiaEntity> getTecnologiasRecomendadas() {
+        return tecnologiasRecomendadas;
+    }
+
+    public void setTecnologiasRecomendadas(List<ArquiteturaTecnologiaEntity> tecnologiasRecomendadas) {
+        this.tecnologiasRecomendadas = tecnologiasRecomendadas;
     }
 }

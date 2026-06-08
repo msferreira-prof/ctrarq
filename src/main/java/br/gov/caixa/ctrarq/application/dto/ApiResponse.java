@@ -1,4 +1,4 @@
-package br.gov.caixa.ctrarq.dto;
+package br.gov.caixa.ctrarq.application.dto;
 
 import org.eclipse.microprofile.openapi.annotations.enums.SchemaType;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
