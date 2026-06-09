@@ -6,6 +6,7 @@ import br.gov.caixa.ctrarq.application.dto.request.ArquiteturaReferenciaRequest;
 import br.gov.caixa.ctrarq.application.dto.response.ApiResponse;
 import br.gov.caixa.ctrarq.application.usecase.arquitetura.CadastrarArquiteturaReferenciaUseCase;
 import br.gov.caixa.ctrarq.application.usecase.arquitetura.ConsultarArquiteturaReferenciaUseCase;
+import br.gov.caixa.ctrarq.application.usecase.arquitetura.InativarArquiteturaReferenciaUseCase;
 import br.gov.caixa.ctrarq.application.usecase.arquitetura.ListarArquiteturaReferenciaUseCase;
 import br.gov.caixa.ctrarq.domain.entity.ArquiteturaReferenciaEntity;
 import br.gov.caixa.ctrarq.infrastructure.mapper.ArquiteturaReferenciaMapper;
@@ -38,6 +39,8 @@ public class ArquiteturaReferenciaResource {
     @Inject
     ListarArquiteturaReferenciaUseCase listarUseCase;
 
+    @Inject
+    InativarArquiteturaReferenciaUseCase inativarUseCase;
 
     @POST
     @Transactional
@@ -110,6 +113,24 @@ public class ArquiteturaReferenciaResource {
                 .map(ArquiteturaReferenciaMapper::toResponse)
                 .toList();
         return new ApiResponse<>(response, Response.Status.OK.getStatusCode(), MensagensPadrao.BUSCA_COM_SUCESSO);
+    }
+
+    @PUT
+    @Path("/{id}/inativar")
+    @Operation(
+            description = "Inativa uma arquitetura de referência preservando o histórico",
+            operationId = "ArquiteturaReferenciaApi#inativar",
+            summary = "Inativa uma arquitetura de referência"
+    )
+    @APIResponse(responseCode = "200", ref = "ok")
+    @APIResponse(responseCode = "400", ref = "badRequest")
+    @APIResponse(responseCode = "404", ref = "notFound")
+    @APIResponse(responseCode = "409", ref = "conflict")
+    @APIResponse(responseCode = "500", ref = "internalError")
+    @APIResponse(responseCode = "503", ref = "serviceUnavailable")
+    public ApiResponse<Void> inativar(@PathParam("id") Long id) {
+        inativarUseCase.inativar(id);
+        return new ApiResponse<>(null, Response.Status.OK.getStatusCode(), MensagensPadrao.INATIVACAO_COM_SUCESSO);
     }
 }
 

@@ -1,15 +1,15 @@
 package br.gov.caixa.ctrarq.domain.enums;
 
-public enum StatusArquitetura {
+public enum CriticidadeEnum {
 
-    ATIVA (1, "ATIVA"),
-    INATIVA(2, "INATIVA"),
-    REVISAO(3, "EM REVISÃO");
+    ALTA (1, "ALTA"),
+    MEDIA(2, "MEDIA"),
+    BAIXA(3, "BAIXA");
 
     private final int codigo;
     private final String descricao;
 
-    StatusArquitetura(Integer codigo, String descricao) {
+    CriticidadeEnum(Integer codigo, String descricao) {
         this.codigo = codigo;
         this.descricao = descricao;
     }
@@ -21,4 +21,5 @@ public enum StatusArquitetura {
     public String getDescricao() {
         return descricao;
     }
+
 }

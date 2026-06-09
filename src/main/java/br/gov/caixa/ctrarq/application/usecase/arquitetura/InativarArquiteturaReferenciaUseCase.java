@@ -1,0 +1,49 @@
+package br.gov.caixa.ctrarq.application.usecase.arquitetura;
+
+import br.gov.caixa.ctrarq.domain.entity.ArquiteturaReferenciaEntity;
+import br.gov.caixa.ctrarq.domain.entity.StatusArquiteturaEntity;
+import br.gov.caixa.ctrarq.domain.enums.StatusArquiteturaEnum;
+import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroEmConflitoException;
+import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroNaoEncontradoException;
+import br.gov.caixa.ctrarq.infrastructure.repository.ArquiteturaReferenciaRepository;
+import br.gov.caixa.ctrarq.infrastructure.repository.StatusArquiteturaRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+
+import java.util.Optional;
+
+@ApplicationScoped
+public class InativarArquiteturaReferenciaUseCase {
+
+    @Inject
+    ArquiteturaReferenciaRepository arquiteturaRepository;
+
+    @Inject
+    StatusArquiteturaRepository statusRepository;
+
+    @Transactional
+    public void inativar(Long id) {
+
+        Optional<ArquiteturaReferenciaEntity> arquiteturaEntity = arquiteturaRepository.consultarPorId(id);
+        if (arquiteturaEntity.isPresent()) {
+
+            ArquiteturaReferenciaEntity arquitetura = arquiteturaEntity.get();
+            if (arquitetura.getStatus().getId().equals(StatusArquiteturaEnum.INATIVA.getCodigo())) {
+                throw new RegistroEmConflitoException("Arquitetura já está inativa");
+            }
+
+            Optional<StatusArquiteturaEntity> statusEntity = statusRepository.buscarPorId(StatusArquiteturaEnum.INATIVA.getCodigo());
+            if (statusEntity.isPresent()) {
+                arquitetura.setStatus(statusEntity.get());
+                arquiteturaRepository.inativar(arquitetura);
+
+            } else {
+                throw new RegistroNaoEncontradoException("Status para inativar arquiteturas não foi encontrado");
+            }
+
+        } else {
+            throw new RegistroNaoEncontradoException("Arquitetura não encontrada");
+        }
+    }
+}

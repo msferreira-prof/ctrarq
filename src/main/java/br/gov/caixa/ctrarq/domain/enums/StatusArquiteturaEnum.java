@@ -1,16 +1,15 @@
 package br.gov.caixa.ctrarq.domain.enums;
 
-public enum TipoArquitetura {
-    MONOLITICA(1, "Monolítica"),
-    EM_CAMADAS(2, "Em Camadas"),
-    MICROSSERVICO(3, "Micorsserviços"),
-    ORIENTADA_A_EVENTOS(4, "Orientada a Eventos");
+public enum StatusArquiteturaEnum {
 
+    ATIVA (1, "ATIVA"),
+    INATIVA(2, "INATIVA"),
+    REVISAO(3, "EM REVISÃO");
 
     private final int codigo;
     private final String descricao;
 
-    TipoArquitetura(Integer codigo, String descricao) {
+    StatusArquiteturaEnum(Integer codigo, String descricao) {
         this.codigo = codigo;
         this.descricao = descricao;
     }

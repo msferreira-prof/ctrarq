@@ -2,11 +2,12 @@ package br.gov.caixa.ctrarq.application.usecase.arquitetura;
 
 import br.gov.caixa.ctrarq.application.dto.request.ArquiteturaReferenciaRequest;
 import br.gov.caixa.ctrarq.domain.entity.*;
+import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroEmConflitoException;
+import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroNaoEncontradoException;
 import br.gov.caixa.ctrarq.infrastructure.repository.*;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.WebApplicationException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +35,7 @@ public class CadastrarArquiteturaReferenciaUseCase {
     public void cadastrar(ArquiteturaReferenciaRequest request) {
 
         if (arquiteturaRepository.consultarNomeArquitetura(request.nome)) {
-            throw new WebApplicationException("Arquitetura com nome informado já está cadastrada", 409);
+            throw new RegistroEmConflitoException("Arquitetura com nome informado já está cadastrada");
         }
 
         ArquiteturaReferenciaEntity arquiteturaReferenciaEntity = new ArquiteturaReferenciaEntity();
@@ -43,14 +44,14 @@ public class CadastrarArquiteturaReferenciaUseCase {
 
         Optional<TipoArquiteturaEntity> tipoArquitetura = tipoArquiteturaRepository.buscarPorId(request.tipoArquitetura);
         if (tipoArquitetura.isEmpty()) {
-            throw new WebApplicationException("Tipo de arquitetura não encontrado", 404);
+            throw new RegistroNaoEncontradoException("Tipo de arquitetura não encontrado");
         } else {
             arquiteturaReferenciaEntity.setTipoArquitetura(tipoArquitetura.get());
         }
 
         Optional<StatusArquiteturaEntity> statusArquitetura = statusArquiteturaRepository.buscarPorId(request.tipoArquitetura);
         if (statusArquitetura.isEmpty()) {
-            throw new WebApplicationException("Status de arquitetura não encontrado", 404);
+            throw new RegistroNaoEncontradoException("Status de arquitetura não encontrado");
         } else {
             arquiteturaReferenciaEntity.setStatus(statusArquitetura.get());
         }
@@ -66,7 +67,7 @@ public class CadastrarArquiteturaReferenciaUseCase {
                 Optional<TecnologiaEntity> tecnologia = tecnologiaRepository.buscarPorId(id);
 
                 if (tecnologia.isEmpty()) {
-                    throw new WebApplicationException("Tecnologia não encontrada", 404);
+                    throw new RegistroNaoEncontradoException("Tecnologia não encontrada");
                 } else {
                     tecnologiasEntity.add(tecnologia.get());
                 }

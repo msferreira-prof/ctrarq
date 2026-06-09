@@ -1,15 +1,16 @@
 package br.gov.caixa.ctrarq.domain.enums;
 
-public enum NivelAderencia {
-    ADERENTE(1, "Aderente"),
-    PARCILAMENTE_ADERENTE(2, "Parcilamente Aderente"),
-    NAO_ADERENTE(3, "Não Aderente"),
-    NAO_AVALIDAO(4, "Não Avaliado");
+public enum TipoArquiteturaEnum {
+    MONOLITICA(1, "Monolítica"),
+    EM_CAMADAS(2, "Em Camadas"),
+    MICROSSERVICO(3, "Micorsserviços"),
+    ORIENTADA_A_EVENTOS(4, "Orientada a Eventos");
+
 
     private final int codigo;
     private final String descricao;
 
-    NivelAderencia(Integer codigo, String descricao) {
+    TipoArquiteturaEnum(Integer codigo, String descricao) {
         this.codigo = codigo;
         this.descricao = descricao;
     }
@@ -21,5 +22,4 @@ public enum NivelAderencia {
     public String getDescricao() {
         return descricao;
     }
-
 }

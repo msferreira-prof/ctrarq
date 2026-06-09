@@ -1,9 +1,7 @@
 package br.gov.caixa.ctrarq.domain.entity;
 
-import br.gov.caixa.ctrarq.domain.enums.StatusArquitetura;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
