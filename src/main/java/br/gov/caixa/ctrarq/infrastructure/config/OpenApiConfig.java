@@ -34,10 +34,8 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
                 @Server(url = "http://localhost:8080", description = "Servidor local de desenvolvimento")
         },
         tags = {
-                @Tag(name = "Arquiteturas", description = "Operações relacionadas às arquiteturas de referência"),
-                @Tag(name = "Sistemas", description = "Operações relacionadas aos sistemas corporativos"),
-                @Tag(name = "Classificações", description = "Operações de classificação arquitetural"),
-                @Tag(name = "Tecnologias", description = "Gestão de tecnologias recomendadas")
+                @Tag(name = "Sistema Corporativo", description = "Operações relacionadas aos sistemas corporativos"),
+                @Tag(name = "Classificação Arquitetural", description = "Operações de classificação arquitetural"),
         },
         components = @Components(
                 responses = {
@@ -132,7 +130,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 
                         ),
                         @APIResponse(
-                                name = "internal Error",
+                                name = "internalError",
                                 responseCode = "500",
                                 description = "Internal Server Error",
                                 content = @Content(mediaType = APPLICATION_JSON, schema = @Schema(
@@ -172,7 +170,7 @@ import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
                 }
         )
 )
-@ApplicationPath("api")
+@ApplicationPath("api/v1")
 public class OpenApiConfig extends Application {
 
 }

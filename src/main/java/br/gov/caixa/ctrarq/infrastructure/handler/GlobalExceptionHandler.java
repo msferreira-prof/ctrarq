@@ -5,7 +5,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
 
-import br.gov.caixa.ctrarq.application.dto.ApiResponse;
+import br.gov.caixa.ctrarq.application.dto.response.ApiResponse;
 
 public class GlobalExceptionHandler{
 
