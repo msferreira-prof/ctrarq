@@ -25,7 +25,7 @@ public class InativarArquiteturaReferenciaUseCase {
     @Transactional
     public void inativar(Long id) {
 
-        Optional<ArquiteturaReferenciaEntity> arquiteturaEntity = arquiteturaRepository.consultarPorId(id);
+        Optional<ArquiteturaReferenciaEntity> arquiteturaEntity = arquiteturaRepository.recuperarPorId(id);
         if (arquiteturaEntity.isPresent()) {
 
             ArquiteturaReferenciaEntity arquitetura = arquiteturaEntity.get();
@@ -33,7 +33,7 @@ public class InativarArquiteturaReferenciaUseCase {
                 throw new RegistroEmConflitoException("Arquitetura já está inativa");
             }
 
-            Optional<StatusArquiteturaEntity> statusEntity = statusRepository.buscarPorId(StatusArquiteturaEnum.INATIVA.getCodigo());
+            Optional<StatusArquiteturaEntity> statusEntity = statusRepository.recuperarPorId(StatusArquiteturaEnum.INATIVA.getCodigo());
             if (statusEntity.isPresent()) {
                 arquitetura.setStatus(statusEntity.get());
                 arquiteturaRepository.inativar(arquitetura);

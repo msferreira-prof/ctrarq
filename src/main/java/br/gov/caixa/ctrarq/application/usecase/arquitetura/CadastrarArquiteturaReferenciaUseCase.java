@@ -32,24 +32,24 @@ public class CadastrarArquiteturaReferenciaUseCase {
     ArquiteturaTecnologiaRepository arquiteturaTecnologiaRepository;
 
     @Transactional
-    public void cadastrar(ArquiteturaReferenciaRequest request) {
+    public void cadastrar(ArquiteturaReferenciaRequest arquiteturaRequest) {
 
-        if (arquiteturaRepository.consultarNomeArquitetura(request.nome)) {
-            throw new RegistroEmConflitoException("Arquitetura com nome informado já está cadastrada");
+        if (arquiteturaRepository.consultarNomeArquitetura(arquiteturaRequest.nome)) {
+            throw new RegistroEmConflitoException("Arquitetura de Referência com nome informado já está cadastrada");
         }
 
         ArquiteturaReferenciaEntity arquiteturaReferenciaEntity = new ArquiteturaReferenciaEntity();
-        arquiteturaReferenciaEntity.setNome(request.nome);
-        arquiteturaReferenciaEntity.setDescricao(request.descricao);
+        arquiteturaReferenciaEntity.setNome(arquiteturaRequest.nome);
+        arquiteturaReferenciaEntity.setDescricao(arquiteturaRequest.descricao);
 
-        Optional<TipoArquiteturaEntity> tipoArquitetura = tipoArquiteturaRepository.buscarPorId(request.tipoArquitetura);
+        Optional<TipoArquiteturaEntity> tipoArquitetura = tipoArquiteturaRepository.recuperarPorId(arquiteturaRequest.tipoArquitetura);
         if (tipoArquitetura.isEmpty()) {
             throw new RegistroNaoEncontradoException("Tipo de arquitetura não encontrado");
         } else {
             arquiteturaReferenciaEntity.setTipoArquitetura(tipoArquitetura.get());
         }
 
-        Optional<StatusArquiteturaEntity> statusArquitetura = statusArquiteturaRepository.buscarPorId(request.tipoArquitetura);
+        Optional<StatusArquiteturaEntity> statusArquitetura = statusArquiteturaRepository.recuperarPorId(arquiteturaRequest.tipoArquitetura);
         if (statusArquitetura.isEmpty()) {
             throw new RegistroNaoEncontradoException("Status de arquitetura não encontrado");
         } else {
@@ -59,12 +59,12 @@ public class CadastrarArquiteturaReferenciaUseCase {
         arquiteturaRepository.incluir(arquiteturaReferenciaEntity);
 
         // registrando as tecnologias
-        if (request.tecnologias != null && !request.tecnologias.isEmpty()) {
+        if (arquiteturaRequest.tecnologias != null && !arquiteturaRequest.tecnologias.isEmpty()) {
 
             List<TecnologiaEntity> tecnologiasEntity = new ArrayList<>();
-            List<Integer> tecnologiasInformadas = request.tecnologias;
+            List<Integer> tecnologiasInformadas = arquiteturaRequest.tecnologias;
             for(Integer id: tecnologiasInformadas) {
-                Optional<TecnologiaEntity> tecnologia = tecnologiaRepository.buscarPorId(id);
+                Optional<TecnologiaEntity> tecnologia = tecnologiaRepository.recuperarPorId(id);
 
                 if (tecnologia.isEmpty()) {
                     throw new RegistroNaoEncontradoException("Tecnologia não encontrada");

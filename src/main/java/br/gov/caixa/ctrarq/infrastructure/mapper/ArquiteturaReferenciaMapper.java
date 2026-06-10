@@ -28,4 +28,6 @@ public class ArquiteturaReferenciaMapper {
     public static TecnologiaResponse recuperarArquiteturaTecnologia(ArquiteturaTecnologiaEntity arquiteturaTecnologiaEntity) {
         return TecnologiaMapper.toResponse(arquiteturaTecnologiaEntity.getTecnologia());
     }
+
+
 }

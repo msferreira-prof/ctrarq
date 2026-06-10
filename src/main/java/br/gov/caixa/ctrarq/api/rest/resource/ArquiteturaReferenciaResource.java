@@ -54,9 +54,9 @@ public class ArquiteturaReferenciaResource {
     @APIResponse(responseCode = "409", ref = "conflict")
     @APIResponse(responseCode = "500", ref = "internalError")
     @APIResponse(responseCode = "503", ref = "serviceUnavailable")
-    public ApiResponse<ArquiteturaReferenciaEntity> cadastrar(ArquiteturaReferenciaRequest request) {
-        cadastrarUseCase.cadastrar(request);
-        return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.CADASTRO_COM_SUCESSO);
+    public ApiResponse<ArquiteturaReferenciaEntity> cadastrar(ArquiteturaReferenciaRequest arquiteturaRequest) {
+        cadastrarUseCase.cadastrar(arquiteturaRequest);
+        return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.PROCESSO_EXECUTADO_COM_SUCESSO);
     }
 
     @GET
@@ -115,7 +115,7 @@ public class ArquiteturaReferenciaResource {
         return new ApiResponse<>(response, Response.Status.OK.getStatusCode(), MensagensPadrao.BUSCA_COM_SUCESSO);
     }
 
-    @PUT
+    @PATCH
     @Path("/{id}/inativar")
     @Operation(
             description = "Inativa uma arquitetura de referência preservando o histórico",

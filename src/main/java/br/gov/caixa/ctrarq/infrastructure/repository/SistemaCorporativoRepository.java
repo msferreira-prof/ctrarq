@@ -1,6 +1,5 @@
 package br.gov.caixa.ctrarq.infrastructure.repository;
 
-import br.gov.caixa.ctrarq.domain.entity.ArquiteturaReferenciaEntity;
 import br.gov.caixa.ctrarq.domain.entity.SistemaCorporativoEntity;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -21,16 +20,20 @@ public class SistemaCorporativoRepository implements PanacheRepository<SistemaCo
         return listAll();
     }
 
-    public Optional<SistemaCorporativoEntity> consultarPorId(Long id) {
+    public Optional<SistemaCorporativoEntity> recuperarPorId(Long id) {
         return find("id = ?1", id).firstResultOptional();
     }
 
-    public Optional<SistemaCorporativoEntity> consultarAtivaPorId(Long id) {
-        return find("id = ?1 AND status = 'ATIVA'", id).firstResultOptional();
+    public boolean consultarPorSigla(String sigla) {
+        return count("UPPER(sigla) = UPPER(?1)", sigla) > 0;
     }
 
-    public boolean consultarNomeSistema(String nome) {
-        return count("UPPER(nome) = UPPER(?1)", nome) > 0;
+    public List<SistemaCorporativoEntity> listarPorArquitetura(Long idArquitetura) {
+        return list("arquitetura.id = ?1", idArquitetura);
+    }
+
+    public List<SistemaCorporativoEntity> recuperarSistemasSemArquitetura() {
+        return list("arquitetura IS NULL");
     }
 
     @Transactional

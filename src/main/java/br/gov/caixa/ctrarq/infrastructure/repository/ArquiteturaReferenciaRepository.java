@@ -1,8 +1,6 @@
 package br.gov.caixa.ctrarq.infrastructure.repository;
 
 import br.gov.caixa.ctrarq.domain.entity.ArquiteturaReferenciaEntity;
-import br.gov.caixa.ctrarq.domain.entity.TecnologiaEntity;
-import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroNaoEncontradoException;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -22,11 +20,11 @@ public class ArquiteturaReferenciaRepository implements PanacheRepository<Arquit
         return listAll();
     }
 
-    public Optional<ArquiteturaReferenciaEntity> consultarPorId(Long id) {
+    public Optional<ArquiteturaReferenciaEntity> recuperarPorId(Long id) {
         return find("id = ?1", id).firstResultOptional();
     }
 
-    public Optional<ArquiteturaReferenciaEntity> consultarAtivaPorId(Long id) {
+    public Optional<ArquiteturaReferenciaEntity> recuperarArquiteturaAtivaPorId(Long id) {
         return find("id = ?1 AND status = 'ATIVA'", id).firstResultOptional();
     }
 

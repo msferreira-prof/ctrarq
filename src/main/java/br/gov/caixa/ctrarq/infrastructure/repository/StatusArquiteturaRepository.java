@@ -9,7 +9,8 @@ import java.util.Optional;
 @ApplicationScoped
 public class StatusArquiteturaRepository implements PanacheRepository<StatusArquiteturaEntity> {
 
-    public Optional<StatusArquiteturaEntity> buscarPorId(Integer id) {
+    public Optional<StatusArquiteturaEntity> riecuperarPorId(Integer id) {
         return find("id", id).firstResultOptional();
     }
+
 }

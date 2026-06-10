@@ -15,13 +15,13 @@ public class ConsultarArquiteturaReferenciaUseCase {
     ArquiteturaReferenciaRepository arquiteturaRepository;
 
     public ArquiteturaReferenciaEntity consultarPorId(Long id) {
-        Optional<ArquiteturaReferenciaEntity> arquiteturaReferenciaEntity = arquiteturaRepository.consultarPorId(id);
+        Optional<ArquiteturaReferenciaEntity> arquiteturaReferenciaEntity = arquiteturaRepository.recuperarPorId(id);
 
         if (arquiteturaReferenciaEntity.isPresent()) {
             return arquiteturaReferenciaEntity.get();
 
         } else {
-            throw new RegistroNaoEncontradoException("Arquitetura solicitada não encontrada");
+            throw new RegistroNaoEncontradoException("Arquitetura de referência solicitada não encontrada");
         }
     }
 }

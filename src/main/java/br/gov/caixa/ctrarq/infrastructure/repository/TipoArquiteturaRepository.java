@@ -9,7 +9,7 @@ import java.util.Optional;
 @ApplicationScoped
 public class TipoArquiteturaRepository implements PanacheRepository<TipoArquiteturaEntity> {
 
-    public Optional<TipoArquiteturaEntity> buscarPorId(Integer id) {
+    public Optional<TipoArquiteturaEntity> recuperarPorId(Integer id) {
         return find("id", id).firstResultOptional();
     }
 }
