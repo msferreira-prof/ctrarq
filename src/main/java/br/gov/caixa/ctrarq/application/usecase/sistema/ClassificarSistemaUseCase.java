@@ -2,6 +2,7 @@ package br.gov.caixa.ctrarq.application.usecase.sistema;
 
 import br.gov.caixa.ctrarq.application.dto.request.ClassificacaoArquiteturalRequest;
 import br.gov.caixa.ctrarq.domain.entity.ArquiteturaReferenciaEntity;
+import br.gov.caixa.ctrarq.domain.entity.ClassificacaoArquiteturalEntity;
 import br.gov.caixa.ctrarq.domain.entity.NivelAderenciaEntity;
 import br.gov.caixa.ctrarq.domain.entity.SistemaCorporativoEntity;
 import br.gov.caixa.ctrarq.infrastructure.handler.exceptions.RegistroEmConflitoException;
@@ -15,6 +16,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
@@ -35,21 +38,22 @@ public class ClassificarSistemaUseCase {
     @Transactional
     public void classificar(ClassificacaoArquiteturalRequest classificacaoRequest) {
 
-        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.sistema);
+        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.idSistema);
         if (!sistema.isPresent()) {
             throw new RegistroNaoEncontradoException("Sistema corporativo informado não foi encontrado");
         }
 
-        Optional<ArquiteturaReferenciaEntity> arquitetura = arquiteturaRepository.recuperarPorId(classificacaoRequest.arquitetura);
-        if (!arquitetura.isPresent()) {
+        Optional<ArquiteturaReferenciaEntity> arquitetura = arquiteturaRepository.recuperarAtivaPorId(classificacaoRequest.idArquitetura);
+        if (! arquitetura.isPresent()) {
+            throw new RegistroNaoEncontradoException("Arquitetura de referência informada não foi encontrada ou inativa");
         }
 
-        Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.nivelAderencia);
+        Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.idNivelAderencia);
         if (!nivelAderencia.isPresent()) {
             throw new RegistroNaoEncontradoException("Nível de aderência informado não foi encontrado");
         }
 
-        if (classificacaoRepository.recuperarClassificacao(classificacaoRequest.sistema, classificacaoRequest.arquitetura)) {
+        if (classificacaoRepository.existeClassificacaoArquiteturalAtiva(classificacaoRequest.idSistema, classificacaoRequest.idArquitetura)) {
             throw new RegistroEmConflitoException("Sistema corporativo já está classificado para a arquitetura de referência informada");
         }
 
@@ -60,24 +64,27 @@ public class ClassificarSistemaUseCase {
     @Transactional
     public void atualizarClassificacao(ClassificacaoArquiteturalRequest classificacaoRequest) {
 
-        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.sistema);
+        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.idSistema);
         if (!sistema.isPresent()) {
             throw new RegistroNaoEncontradoException("Sistema corporativo informado não foi encontrado");
         }
 
-        Optional<ArquiteturaReferenciaEntity> arquitetura = arquiteturaRepository.recuperarPorId(classificacaoRequest.arquitetura);
+        Optional<ArquiteturaReferenciaEntity> arquitetura = arquiteturaRepository.recuperarPorId(classificacaoRequest.idArquitetura);
         if (!arquitetura.isPresent()) {
+            throw new RegistroNaoEncontradoException("Arquitetura de referência informada não foi encontrada ou inativa");
         }
 
-        Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.nivelAderencia);
+        Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.idNivelAderencia);
         if (!nivelAderencia.isPresent()) {
             throw new RegistroNaoEncontradoException("Nível de aderência informado não foi encontrado");
         }
 
-        if (classificacaoRepository.recuperarClassificacao(classificacaoRequest.sistema, classificacaoRequest.arquitetura)) {
-            throw new RegistroEmConflitoException("Sistema corporativo já está classificado para a arquitetura de referência informada");
+        Optional<ClassificacaoArquiteturalEntity> classificacaoAtual = classificacaoRepository.recuperarClassificacaoAtual(classificacaoRequest.idSistema);
+        if (! classificacaoAtual.isPresent()) {
+            throw new RegistroNaoEncontradoException("Este sistema não possui classificação ativa");
         }
 
+        classificacaoRepository.desativar(classificacaoAtual.get(), null);
         classificacaoRepository.registrar(
                 ClassificacaoArquiteturalMapper.toEntity(classificacaoRequest, sistema.get(), arquitetura.get(), nivelAderencia.get()));
     }

@@ -17,10 +17,12 @@ public class ArquiteturaReferenciaMapper {
                     .toList();
 
             return new ArquiteturaReferenciaResponse(
+                    arquiteturaReferenciaEntity.getId(),
                     arquiteturaReferenciaEntity.getNome(),
                     arquiteturaReferenciaEntity.getDescricao(),
                     arquiteturaReferenciaEntity.getTipoArquitetura().getDescricao(),
                     arquiteturaReferenciaEntity.getStatus().getDescricao(),
+                    arquiteturaReferenciaEntity.getDataCriacao(),
                     tecnologias
         );
     }
@@ -28,6 +30,5 @@ public class ArquiteturaReferenciaMapper {
     public static TecnologiaResponse recuperarArquiteturaTecnologia(ArquiteturaTecnologiaEntity arquiteturaTecnologiaEntity) {
         return TecnologiaMapper.toResponse(arquiteturaTecnologiaEntity.getTecnologia());
     }
-
 
 }

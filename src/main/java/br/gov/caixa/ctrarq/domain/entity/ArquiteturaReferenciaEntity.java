@@ -2,6 +2,7 @@ package br.gov.caixa.ctrarq.domain.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -27,17 +28,17 @@ public class ArquiteturaReferenciaEntity {
     private StatusArquiteturaEntity status;
 
     @Column(name = "data_criacao", nullable = false)
-    private Date dataCriacao;
+    private LocalDateTime dataCriacao;
 
     @Column(name = "data_atualizacao")
-    private Date dataAtualizacao;
+    private LocalDateTime dataAtualizacao;
 
     @OneToMany(mappedBy = "arquitetura")
     private List<ArquiteturaTecnologiaEntity> tecnologiasRecomendadas;
 
     public ArquiteturaReferenciaEntity() {}
 
-    public ArquiteturaReferenciaEntity(String nome, String descricao, TipoArquiteturaEntity tipoArquitetura, StatusArquiteturaEntity status, Date dataCriacao, Date dataAtualizacao, List<ArquiteturaTecnologiaEntity> arquiteturasRecomendadas) {
+    public ArquiteturaReferenciaEntity(String nome, String descricao, TipoArquiteturaEntity tipoArquitetura, StatusArquiteturaEntity status, LocalDateTime dataCriacao, LocalDateTime dataAtualizacao, List<ArquiteturaTecnologiaEntity> arquiteturasRecomendadas) {
         this.nome = nome;
         this.descricao = descricao;
         this.tipoArquitetura = tipoArquitetura;
@@ -87,19 +88,19 @@ public class ArquiteturaReferenciaEntity {
         this.status = status;
     }
 
-    public Date getDataCriacao() {
+    public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
-    public void setDataCriacao(Date dataCriacao) {
+    public void setDataCriacao(LocalDateTime dataCriacao) {
         this.dataCriacao = dataCriacao;
     }
 
-    public Date getDataAtualizacao() {
+    public LocalDateTime getDataAtualizacao() {
         return dataAtualizacao;
     }
 
-    public void setDataAtualizacao(Date dataAtualizacao) {
+    public void setDataAtualizacao(LocalDateTime dataAtualizacao) {
         this.dataAtualizacao = dataAtualizacao;
     }
 

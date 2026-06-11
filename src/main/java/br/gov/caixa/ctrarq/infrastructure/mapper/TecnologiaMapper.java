@@ -8,6 +8,7 @@ public class TecnologiaMapper {
     public static TecnologiaResponse toResponse(TecnologiaEntity tecnologiaEntity) {
 
         return new TecnologiaResponse(
+                tecnologiaEntity.getId().longValue(),
                 tecnologiaEntity.getNome(),
                 tecnologiaEntity.getCategoria() != null ? tecnologiaEntity.getCategoria().getDescricao() : null,
                 tecnologiaEntity.getVersao(),

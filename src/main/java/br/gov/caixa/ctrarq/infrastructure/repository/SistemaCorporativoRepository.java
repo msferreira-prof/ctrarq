@@ -16,15 +16,11 @@ public class SistemaCorporativoRepository implements PanacheRepository<SistemaCo
         persist(sistemaCorporativo);
     }
 
-    public List<SistemaCorporativoEntity> listar() {
-        return listAll();
-    }
-
     public Optional<SistemaCorporativoEntity> recuperarPorId(Long id) {
         return find("id = ?1", id).firstResultOptional();
     }
 
-    public boolean consultarPorSigla(String sigla) {
+    public boolean existeSistemaPorSigla(String sigla) {
         return count("UPPER(sigla) = UPPER(?1)", sigla) > 0;
     }
 
@@ -34,11 +30,6 @@ public class SistemaCorporativoRepository implements PanacheRepository<SistemaCo
 
     public List<SistemaCorporativoEntity> recuperarSistemasSemArquitetura() {
         return list("arquitetura IS NULL");
-    }
-
-    @Transactional
-    public void inativar(SistemaCorporativoEntity sistemaCorporativo) {
-        persist(sistemaCorporativo);
     }
 
 }

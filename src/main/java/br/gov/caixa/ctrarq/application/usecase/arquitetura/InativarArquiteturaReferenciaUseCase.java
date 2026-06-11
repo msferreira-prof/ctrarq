@@ -11,6 +11,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @ApplicationScoped
@@ -36,6 +37,7 @@ public class InativarArquiteturaReferenciaUseCase {
             Optional<StatusArquiteturaEntity> statusEntity = statusRepository.recuperarPorId(StatusArquiteturaEnum.INATIVA.getCodigo());
             if (statusEntity.isPresent()) {
                 arquitetura.setStatus(statusEntity.get());
+                arquitetura.setDataCriacao(LocalDateTime.now());
                 arquiteturaRepository.inativar(arquitetura);
 
             } else {

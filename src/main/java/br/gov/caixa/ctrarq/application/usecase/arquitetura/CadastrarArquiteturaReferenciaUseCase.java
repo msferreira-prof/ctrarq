@@ -9,6 +9,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -41,15 +42,16 @@ public class CadastrarArquiteturaReferenciaUseCase {
         ArquiteturaReferenciaEntity arquiteturaReferenciaEntity = new ArquiteturaReferenciaEntity();
         arquiteturaReferenciaEntity.setNome(arquiteturaRequest.nome);
         arquiteturaReferenciaEntity.setDescricao(arquiteturaRequest.descricao);
+        arquiteturaReferenciaEntity.setDataCriacao(LocalDateTime.now());
 
-        Optional<TipoArquiteturaEntity> tipoArquitetura = tipoArquiteturaRepository.recuperarPorId(arquiteturaRequest.tipoArquitetura);
+        Optional<TipoArquiteturaEntity> tipoArquitetura = tipoArquiteturaRepository.recuperarPorId(arquiteturaRequest.idTipoArquitetura);
         if (tipoArquitetura.isEmpty()) {
             throw new RegistroNaoEncontradoException("Tipo de arquitetura não encontrado");
         } else {
             arquiteturaReferenciaEntity.setTipoArquitetura(tipoArquitetura.get());
         }
 
-        Optional<StatusArquiteturaEntity> statusArquitetura = statusArquiteturaRepository.recuperarPorId(arquiteturaRequest.tipoArquitetura);
+        Optional<StatusArquiteturaEntity> statusArquitetura = statusArquiteturaRepository.recuperarPorId(arquiteturaRequest.idStatus);
         if (statusArquitetura.isEmpty()) {
             throw new RegistroNaoEncontradoException("Status de arquitetura não encontrado");
         } else {

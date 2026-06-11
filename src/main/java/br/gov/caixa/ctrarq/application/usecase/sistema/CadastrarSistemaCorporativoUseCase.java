@@ -31,16 +31,16 @@ public class CadastrarSistemaCorporativoUseCase {
     @Transactional
     public void cadastrar(SistemaCorporativoRequest sistemaRequest) {
 
-        if (sistemaRepository.consultarPorSigla(sistemaRequest.sigla)) {
+        if (sistemaRepository.existeSistemaPorSigla(sistemaRequest.sigla)) {
             throw new RegistroEmConflitoException("Sistema Corporativo com sigla informada já está cadastrada");
         }
 
-        Optional<CriticidadeEntity> criticidade = criticidadeRepository.recuperarPorId(sistemaRequest.criticidade);
+        Optional<CriticidadeEntity> criticidade = criticidadeRepository.recuperarPorId(sistemaRequest.idCriticidade);
         if (criticidade.isEmpty()) {
             throw new RegistroNaoEncontradoException("Criticidade não encontrada");
         }
 
-        Optional<StatusSistemaEntity> status = statusSistemaRepository.recuperarPorId(sistemaRequest.status);
+        Optional<StatusSistemaEntity> status = statusSistemaRepository.recuperarPorId(sistemaRequest.idStatus);
         if (status.isEmpty()) {
             throw new RegistroNaoEncontradoException("Status não encontrado");
         }

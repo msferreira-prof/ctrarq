@@ -4,6 +4,6 @@ public class SistemaCorporativoRequest {
     public String nome;
     public String sigla;
     public String areaResponsavel;
-    public Integer criticidade;
-    public Integer status;
+    public Integer idCriticidade;
+    public Integer idStatus;
 }

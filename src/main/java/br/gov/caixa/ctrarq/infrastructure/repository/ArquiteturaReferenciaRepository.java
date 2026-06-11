@@ -5,6 +5,7 @@ import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,6 +17,11 @@ public class ArquiteturaReferenciaRepository implements PanacheRepository<Arquit
         persist(arquiteturaReferencia);
     }
 
+    @Transactional
+    public void inativar(ArquiteturaReferenciaEntity arquiteturaReferencia) {
+        persist(arquiteturaReferencia);
+    }
+
     public List<ArquiteturaReferenciaEntity> listar() {
         return listAll();
     }
@@ -24,16 +30,12 @@ public class ArquiteturaReferenciaRepository implements PanacheRepository<Arquit
         return find("id = ?1", id).firstResultOptional();
     }
 
-    public Optional<ArquiteturaReferenciaEntity> recuperarArquiteturaAtivaPorId(Long id) {
-        return find("id = ?1 AND status = 'ATIVA'", id).firstResultOptional();
+    public Optional<ArquiteturaReferenciaEntity> recuperarAtivaPorId(Long id) {
+        return find("id = ?1 AND status.id = 1", id).firstResultOptional();
     }
 
     public boolean consultarNomeArquitetura(String nome) {
         return count("UPPER(nome) = UPPER(?1)", nome) > 0;
     }
 
-    @Transactional
-    public void inativar(ArquiteturaReferenciaEntity arquiteturaReferencia) {
-        persist(arquiteturaReferencia);
-    }
 }
