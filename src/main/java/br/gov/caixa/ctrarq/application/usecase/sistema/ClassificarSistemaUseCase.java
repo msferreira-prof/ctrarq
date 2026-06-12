@@ -45,7 +45,7 @@ public class ClassificarSistemaUseCase {
 
         Optional<ArquiteturaReferenciaEntity> arquitetura = arquiteturaRepository.recuperarAtivaPorId(classificacaoRequest.idArquitetura);
         if (! arquitetura.isPresent()) {
-            throw new RegistroNaoEncontradoException("Arquitetura de referência informada não foi encontrada ou inativa");
+            throw new RegistroNaoEncontradoException("Arquitetura de referência informada não foi encontrada ou está inativa");
         }
 
         Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.idNivelAderencia);
@@ -54,7 +54,7 @@ public class ClassificarSistemaUseCase {
         }
 
         if (classificacaoRequest.responsavelAvaliacao.isEmpty()) {
-            throw new RegistroEmConflitoException("Responsável pela avalição não pode ser vazio (igual a espaços)");
+            throw new RegistroEmConflitoException("Responsável pela avaliação não pode ser vazio (igual a espaços)");
         }
 
         if (classificacaoRepository.existeClassificacaoArquiteturalAtiva(classificacaoRequest.idSistema, classificacaoRequest.idArquitetura)) {
@@ -84,7 +84,7 @@ public class ClassificarSistemaUseCase {
         }
 
         if (classificacaoRequest.responsavelAvaliacao.isEmpty()) {
-            throw new RegistroEmConflitoException("Responsável pela avalição não pode ser vazio (igual a espaços)");
+            throw new RegistroEmConflitoException("Responsável pela avalição informado não pode ser vazio (igual a espaços)");
         }
 
         Optional<ClassificacaoArquiteturalEntity> classificacaoAtual = classificacaoRepository.recuperarClassificacaoAtual(classificacaoRequest.idSistema);

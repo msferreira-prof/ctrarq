@@ -21,7 +21,7 @@ public class ConsultarArquiteturaReferenciaUseCase {
             return arquiteturaReferenciaEntity.get();
 
         } else {
-            throw new RegistroNaoEncontradoException("Arquitetura de referência solicitada não encontrada");
+            throw new RegistroNaoEncontradoException("Arquitetura de referência solicitada não foi encontrada");
         }
     }
 }

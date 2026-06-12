@@ -89,7 +89,7 @@ public class SistemaCorporativoResource {
     }
 
     @GET
-    @Path("/listarSemArquitetura")
+    @Path("/listarSemClassificaoArquitetural")
     @Operation(description = "Listar sistemas corporativos sem classificação de arquitetura de referência cadastrada",
             operationId = "SistemaCorporativoApi#listarSemArquitetura",
             summary = "Retorna uma lista de sistemas corporativos cadastradas")
@@ -110,8 +110,8 @@ public class SistemaCorporativoResource {
             ),
             description = "Consulta realizada com sucesso"
     )
-    public ApiResponse<List<SistemaCorporativoResponse>> listarSemArquitetura() {
-        var listaSistemas = listarUseCase.listarSemArquitetura();
+    public ApiResponse<List<SistemaCorporativoResponse>> listarClassificaoArquitetural() {
+        var listaSistemas = listarUseCase.listarSemClassificacaoArquitetural();
         var response = listaSistemas.stream()
                 .map(SistemaCorporativoMapper::toResponse)
                 .toList();

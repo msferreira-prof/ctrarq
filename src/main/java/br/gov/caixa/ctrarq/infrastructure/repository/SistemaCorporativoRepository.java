@@ -28,7 +28,7 @@ public class SistemaCorporativoRepository implements PanacheRepository<SistemaCo
         return list("arquitetura.id = ?1", idArquitetura);
     }
 
-    public List<SistemaCorporativoEntity> recuperarSistemasSemArquitetura() {
+    public List<SistemaCorporativoEntity> recuperarSistemasClassificacaoArquitetural() {
         return list("arquitetura IS NULL");
     }
 

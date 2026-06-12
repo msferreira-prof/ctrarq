@@ -37,12 +37,12 @@ public class CadastrarSistemaCorporativoUseCase {
 
         Optional<CriticidadeEntity> criticidade = criticidadeRepository.recuperarPorId(sistemaRequest.idCriticidade);
         if (criticidade.isEmpty()) {
-            throw new RegistroNaoEncontradoException("Criticidade não encontrada");
+            throw new RegistroNaoEncontradoException("Criticidade não foi encontrada");
         }
 
         Optional<StatusSistemaEntity> status = statusSistemaRepository.recuperarPorId(sistemaRequest.idStatus);
         if (status.isEmpty()) {
-            throw new RegistroNaoEncontradoException("Status não encontrado");
+            throw new RegistroNaoEncontradoException("Status de sistama informado não foi encontrado");
         }
 
         SistemaCorporativoEntity sistemaCorporativoEntity =

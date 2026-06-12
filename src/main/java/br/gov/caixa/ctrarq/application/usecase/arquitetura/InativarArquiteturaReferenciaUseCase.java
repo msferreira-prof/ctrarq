@@ -31,7 +31,7 @@ public class InativarArquiteturaReferenciaUseCase {
 
             ArquiteturaReferenciaEntity arquitetura = arquiteturaEntity.get();
             if (arquitetura.getStatus().getId().equals(StatusArquiteturaEnum.INATIVA.getCodigo())) {
-                throw new RegistroEmConflitoException("Arquitetura já está inativa");
+                throw new RegistroEmConflitoException("Arquitetura de referência informada já se encontra inativa");
             }
 
             Optional<StatusArquiteturaEntity> statusEntity = statusRepository.recuperarPorId(StatusArquiteturaEnum.INATIVA.getCodigo());
@@ -41,11 +41,11 @@ public class InativarArquiteturaReferenciaUseCase {
                 arquiteturaRepository.inativar(arquitetura);
 
             } else {
-                throw new RegistroNaoEncontradoException("Status para inativar arquiteturas não foi encontrado");
+                throw new RegistroNaoEncontradoException("Status de arquitetura informado não foi encontrado");
             }
 
         } else {
-            throw new RegistroNaoEncontradoException("Arquitetura não encontrada");
+            throw new RegistroNaoEncontradoException("Arquitetura de referência informada não foi encontrada");
         }
     }
 }

@@ -30,7 +30,13 @@ public class ListarSistemaCorporativoUseCase {
         }
     }
 
-    public List<SistemaCorporativoEntity> listarSemArquitetura() {
-        return sistemaRepository.recuperarSistemasSemArquitetura();
+    public List<SistemaCorporativoEntity> listarSemClassificacaoArquitetural() {
+        var sistemas = sistemaRepository.recuperarSistemasClassificacaoArquitetural();
+
+        if (sistemas.isEmpty()) {
+            throw new RegistroNaoEncontradoException("Não foram encontrados sistemas corporativos sem classificação arquitetural");
+        } else {
+            return sistemas;
+        }
     }
 }

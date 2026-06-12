@@ -18,7 +18,7 @@ public class ListarArquiteturaReferenciaUseCase {
         var arquiteturas = arquiteturaRepository.listar();
 
         if (arquiteturas.isEmpty()) {
-            throw new RegistroNaoEncontradoException("Não foram encontradas Arquiteturas cadastradas");
+            throw new RegistroNaoEncontradoException("Não foram encontradas arquiteturas de referência cadastradas");
         } else {
             return arquiteturas;
         }
