@@ -53,6 +53,10 @@ public class ClassificarSistemaUseCase {
             throw new RegistroNaoEncontradoException("Nível de aderência informado não foi encontrado");
         }
 
+        if (classificacaoRequest.responsavelAvaliacao.isEmpty()) {
+            throw new RegistroEmConflitoException("Responsável pela avalição não pode ser vazio (igual a espaços)");
+        }
+
         if (classificacaoRepository.existeClassificacaoArquiteturalAtiva(classificacaoRequest.idSistema, classificacaoRequest.idArquitetura)) {
             throw new RegistroEmConflitoException("Sistema corporativo já está classificado para a arquitetura de referência informada");
         }
@@ -77,6 +81,10 @@ public class ClassificarSistemaUseCase {
         Optional<NivelAderenciaEntity> nivelAderencia = nivelAderenciaRepository.recuperarPorId(classificacaoRequest.idNivelAderencia);
         if (!nivelAderencia.isPresent()) {
             throw new RegistroNaoEncontradoException("Nível de aderência informado não foi encontrado");
+        }
+
+        if (classificacaoRequest.responsavelAvaliacao.isEmpty()) {
+            throw new RegistroEmConflitoException("Responsável pela avalição não pode ser vazio (igual a espaços)");
         }
 
         Optional<ClassificacaoArquiteturalEntity> classificacaoAtual = classificacaoRepository.recuperarClassificacaoAtual(classificacaoRequest.idSistema);

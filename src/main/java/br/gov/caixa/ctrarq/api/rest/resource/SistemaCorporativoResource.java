@@ -89,7 +89,7 @@ public class SistemaCorporativoResource {
     }
 
     @GET
-    @Path("/listarSemArquitetura}")
+    @Path("/listarSemArquitetura")
     @Operation(description = "Listar sistemas corporativos sem classificação de arquitetura de referência cadastrada",
             operationId = "SistemaCorporativoApi#listarSemArquitetura",
             summary = "Retorna uma lista de sistemas corporativos cadastradas")
@@ -152,7 +152,7 @@ public class SistemaCorporativoResource {
     @APIResponse(responseCode = "503", ref = "serviceUnavailable")
     public ApiResponse<ClassificacaoArquiteturalEntity> atualizarClassificacao(ClassificacaoArquiteturalRequest classificacaoRequest) {
         classificarSistemaUseCase.atualizarClassificacao(classificacaoRequest);
-        return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.PROCESSO_EXECUTADO_SEM_SUCESSO);
+        return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.PROCESSO_EXECUTADO_COM_SUCESSO);
     }
 
 }

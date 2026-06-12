@@ -58,6 +58,7 @@ INSERT INTO Tecnologia (id, nome, categoria, versao, situacao_uso, observacoes)
     VALUES (5, 'DotNet', 2, '6.3', 3, 'Utilizado em sistemas em geral');
 
 -- Arquitetura de Referência
+/*
 INSERT INTO Arquitetura_Referencia (id, nome, descricao, tipo_arquitetura, status, data_criacao, data_atualizacao)
     VALUES (1, 'Arquitetura Monolítica', 'Aplicativo construído em uma única unidade de software. Todos os módulos são implantados em um uníco pacote', 1, 2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO Arquitetura_Referencia (id, nome, descricao, tipo_arquitetura, status, data_criacao, data_atualizacao)
@@ -72,8 +73,9 @@ INSERT INTO Arquitetura_Referencia (id, nome, descricao, tipo_arquitetura, statu
     VALUES (6, 'Arquitetura Orientada a Eventos', 'Arquitetura onde o sistema reage a eventos assíncronos', 4, 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO Arquitetura_Referencia (id, nome, descricao, tipo_arquitetura, status, data_criacao, data_atualizacao)
     VALUES (7, 'Arquitetura Microsserviços Corporativo', 'Arquitetura onde o sistema corporativo utiliza microsserviços para gerir o negócio', 3, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
-
+*/
 -- Sistema Corporativo
+/*
 INSERT INTO Sistema_Corporativo (id, nome, sigla, area_responsavel, criticidade, status, arquitetura_atual, data_criacao, data_atualizacao)
     VALUES (1, 'Sistema de Pagamentos', 'SISPG', 'CEPAG', 1, 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO Sistema_Corporativo (id, nome, sigla, area_responsavel, criticidade, status, arquitetura_atual, data_criacao, data_atualizacao)
@@ -84,8 +86,9 @@ INSERT INTO Sistema_Corporativo (id, nome, sigla, area_responsavel, criticidade,
     VALUES (4, 'Sistema de Avaliação de Riscos', 'SISAR', 'CEAVR', 1, 1, 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO Sistema_Corporativo (id, nome, sigla, area_responsavel, criticidade, status, arquitetura_atual, data_criacao, data_atualizacao)
     VALUES (5, 'Sistema de Cobrança Bancária', 'SISBC', 'CECOB', 2, 2, 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
-
+*/
 -- Arquitetura_Tecnologia
+/*
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (1, 1);
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (1, 5);
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (2, 3);
@@ -97,11 +100,13 @@ INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (6, 2)
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (7, 1);
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (7, 2);
 INSERT INTO Arquitetura_Tecnologia (id_arquitetura, id_tecnologia) VALUES (7, 5);
-
+*/
 -- Classificacao Arquietural
+/*
 INSERT INTO Classificacao_Arquitetural (id, id_sistema, id_arquitetura, id_nivel_aderencia, justificativa, responsavel_avaliacao, data_avaliacao)
     VALUES (1, 1, 1, 1, NULL, 'Jonas', CURRENT_TIMESTAMP);
 INSERT INTO classificacao_Arquitetural (id, id_sistema, id_arquitetura, id_nivel_aderencia, justificativa, responsavel_avaliacao, data_avaliacao)
     VALUES (2, 2, 2, 2, 'Alguns módulos ainda não migrados', 'Jose', CURRENT_TIMESTAMP);
 INSERT INTO classificacao_Arquitetural (id, id_sistema, id_arquitetura, id_nivel_aderencia, justificativa, responsavel_avaliacao, data_avaliacao)
     VALUES (3, 3, 3, 3, 'Arquitetura legada não aderente ao padrão atual', 'Maria', CURRENT_TIMESTAMP);
+*/

@@ -30,7 +30,7 @@ public class SistemaCorporativoEntity {
     private StatusSistemaEntity status;
 
     @ManyToOne
-    @JoinColumn(name = "arquitetura_atual", nullable = false)
+    @JoinColumn(name = "arquitetura_atual")
     private ArquiteturaReferenciaEntity arquitetura;
 
     @Column(name = "data_criacao", nullable = false)

@@ -8,6 +8,7 @@ import br.gov.caixa.ctrarq.domain.entity.NivelAderenciaEntity;
 import br.gov.caixa.ctrarq.domain.entity.SistemaCorporativoEntity;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 public class ClassificacaoArquiteturalMapper {
 
@@ -34,6 +35,7 @@ public class ClassificacaoArquiteturalMapper {
         classificacaoEntity.setArquitetura(arquitetura);
         classificacaoEntity.setNivelAderencia(nivelAderencia);
         classificacaoEntity.setJustificativa(classificacaoArquiteturalRequest.justificativa);
+        classificacaoEntity.setResponsavelAvaliacao(classificacaoArquiteturalRequest.responsavelAvaliacao);
         classificacaoEntity.setDataAvaliacao(LocalDateTime.now());
 
         return classificacaoEntity;

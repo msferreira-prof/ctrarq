@@ -15,12 +15,12 @@ public class ListarArquiteturaReferenciaUseCase {
     ArquiteturaReferenciaRepository arquiteturaRepository;
 
     public List<ArquiteturaReferenciaEntity> listarTodas() {
-        List<ArquiteturaReferenciaEntity> arquiteturas = arquiteturaRepository.listar();
-        if (arquiteturas != null) {
-            return arquiteturas;
+        var arquiteturas = arquiteturaRepository.listar();
 
-        } else {
+        if (arquiteturas.isEmpty()) {
             throw new RegistroNaoEncontradoException("Não foram encontradas Arquiteturas cadastradas");
+        } else {
+            return arquiteturas;
         }
 
     }

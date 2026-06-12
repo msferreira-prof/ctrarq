@@ -23,7 +23,7 @@ public class ListarSistemaCorporativoUseCase {
     public List<SistemaCorporativoEntity> listarPorArquitetura(Long idArquitetura) {
 
         Optional<ArquiteturaReferenciaEntity> arquiteturaReferenciaEntity = arquiteturaRepository.recuperarPorId(idArquitetura);
-        if (arquiteturaReferenciaEntity.isPresent()) {
+        if (arquiteturaReferenciaEntity.isEmpty()) {
             throw new RegistroNaoEncontradoException("Arquitetura de referência informada não encontrada");
         } else {
             return sistemaRepository.listarPorArquitetura(idArquitetura);
