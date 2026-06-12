@@ -17,7 +17,6 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
@@ -36,10 +35,10 @@ public class ClassificarSistemaUseCase {
     NivelAderenciaRepository nivelAderenciaRepository;
 
     @Transactional
-    public void classificar(ClassificacaoArquiteturalRequest classificacaoRequest) {
+    public void classificar(Long idSistema, ClassificacaoArquiteturalRequest classificacaoRequest) {
 
-        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.idSistema);
-        if (!sistema.isPresent()) {
+        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(idSistema);
+        if (! sistema.isPresent()) {
             throw new RegistroNaoEncontradoException("Sistema corporativo informado não foi encontrado");
         }
 
@@ -57,7 +56,7 @@ public class ClassificarSistemaUseCase {
             throw new RegistroEmConflitoException("Responsável pela avaliação não pode ser vazio (igual a espaços)");
         }
 
-        if (classificacaoRepository.existeClassificacaoArquiteturalAtiva(classificacaoRequest.idSistema, classificacaoRequest.idArquitetura)) {
+        if (classificacaoRepository.existeClassificacaoArquiteturalAtiva(idSistema, classificacaoRequest.idArquitetura)) {
             throw new RegistroEmConflitoException("Sistema corporativo já está classificado para a arquitetura de referência informada");
         }
 
@@ -69,9 +68,9 @@ public class ClassificarSistemaUseCase {
     }
 
     @Transactional
-    public void atualizarClassificacao(ClassificacaoArquiteturalRequest classificacaoRequest) {
+    public void atualizarClassificacao(Long idSistema, ClassificacaoArquiteturalRequest classificacaoRequest) {
 
-        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.findByIdOptional(classificacaoRequest.idSistema);
+        Optional<SistemaCorporativoEntity> sistema = sistemaRepository.recuperarPorId(idSistema);
         if (!sistema.isPresent()) {
             throw new RegistroNaoEncontradoException("Sistema corporativo informado não foi encontrado");
         }
@@ -90,7 +89,7 @@ public class ClassificarSistemaUseCase {
             throw new RegistroEmConflitoException("Responsável pela avalição informado não pode ser vazio (igual a espaços)");
         }
 
-        Optional<ClassificacaoArquiteturalEntity> classificacaoAtual = classificacaoRepository.recuperarClassificacaoAtual(classificacaoRequest.idSistema);
+        Optional<ClassificacaoArquiteturalEntity> classificacaoAtual = classificacaoRepository.recuperarClassificacaoAtual(idSistema);
         if (! classificacaoAtual.isPresent()) {
             throw new RegistroNaoEncontradoException("Este sistema não possui classificação ativa");
         }

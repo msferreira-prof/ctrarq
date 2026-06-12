@@ -42,9 +42,9 @@ class ClassificarSistemaUseCaseTest {
         useCase.classificacaoRepository = classificacaoRepository;
         useCase.nivelAderenciaRepository = nivelRepository;
 
-        ClassificacaoArquiteturalRequest classificacaoRequest = request(1L, 10L, 2);
+        ClassificacaoArquiteturalRequest classificacaoRequest = request( 10L, 2);
 
-        useCase.classificar(classificacaoRequest);
+        useCase.classificar(sistema.getId(), classificacaoRequest);
 
         assertNotNull(classificacaoRepository.registrada);
         assertEquals(arquitetura, sistema.getArquitetura());
@@ -69,7 +69,7 @@ class ClassificarSistemaUseCaseTest {
         useCase.classificacaoRepository = classificacaoRepository;
         useCase.nivelAderenciaRepository = nivelRepository;
 
-        assertThrows(RegistroEmConflitoException.class, () -> useCase.classificar(request(1L, 10L, 2)));
+        assertThrows(RegistroEmConflitoException.class, () -> useCase.classificar(1L, request(10L, 2)));
     }
 
     @Test
@@ -99,7 +99,7 @@ class ClassificarSistemaUseCaseTest {
         useCase.classificacaoRepository = classificacaoRepository;
         useCase.nivelAderenciaRepository = nivelRepository;
 
-        useCase.atualizarClassificacao(request(2L, 20L, 3));
+        useCase.atualizarClassificacao(2L, request(20L, 3));
 
         assertEquals(classificacaoAtual, classificacaoRepository.desativada);
         assertNotNull(classificacaoRepository.registrada);
@@ -126,7 +126,7 @@ class ClassificarSistemaUseCaseTest {
         useCase.nivelAderenciaRepository = nivelRepository;
 
         assertThrows(RegistroNaoEncontradoException.class,
-                () -> useCase.atualizarClassificacao(request(1L, 1L, 1)));
+                () -> useCase.atualizarClassificacao(1L, request(1L, 1)));
     }
 
     @Test
@@ -139,16 +139,15 @@ class ClassificarSistemaUseCaseTest {
         useCase.nivelAderenciaRepository = new NivelRepositoryMock();
 
         assertThrows(RegistroNaoEncontradoException.class,
-                () -> useCase.classificar(request(99L, 1L, 1)));
+                () -> useCase.classificar(99L, request( 1L, 1)));
     }
 
     private static ClassificarSistemaUseCase newUseCase() {
         return new ClassificarSistemaUseCase();
     }
 
-    private static ClassificacaoArquiteturalRequest request(Long idSistema, Long idArquitetura, Integer nivel) {
+    private static ClassificacaoArquiteturalRequest request(Long idArquitetura, Integer nivel) {
         ClassificacaoArquiteturalRequest request = new ClassificacaoArquiteturalRequest();
-        request.idSistema = idSistema;
         request.idArquitetura = idArquitetura;
         request.idNivelAderencia = nivel;
         request.responsavelAvaliacao = "Jonas";

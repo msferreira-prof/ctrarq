@@ -116,7 +116,7 @@ public class ArquiteturaReferenciaResource {
     }
 
     @PATCH
-    @Path("/{id}/inativar")
+    @Path("/{id}/inativa")
     @Operation(
             description = "Inativa uma arquitetura de referência preservando o histórico",
             operationId = "ArquiteturaReferenciaApi#inativar",

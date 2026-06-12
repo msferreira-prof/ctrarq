@@ -59,7 +59,7 @@ public class SistemaCorporativoResource {
     }
 
     @GET
-    @Path("/listarPorArquitetura/{idArquitetura}")
+    @Path("/arquiteturas/{idArquitetura}/sistemas")
     @Operation(description = "Listar sistemas corporativos por arquitetura de referência",
             operationId = "SistemaCorporativoApi#listarPorArquitetura",
             summary = "Retorna uma lista de sistemas corporativos cadastradas")
@@ -89,7 +89,7 @@ public class SistemaCorporativoResource {
     }
 
     @GET
-    @Path("/listarSemClassificaoArquitetural")
+    @Path("/sem-arquitetura")
     @Operation(description = "Listar sistemas corporativos sem classificação de arquitetura de referência cadastrada",
             operationId = "SistemaCorporativoApi#listarSemArquitetura",
             summary = "Retorna uma lista de sistemas corporativos cadastradas")
@@ -120,7 +120,7 @@ public class SistemaCorporativoResource {
 
 
     @POST
-    @Path("/classificar")
+    @Path("/{idSistema}/classificacoes")
     @Transactional
     @Operation(description = "Classificação arquitetural de um sistema corporativo",
             operationId = "SistemaCorporativo#classificar",
@@ -132,13 +132,14 @@ public class SistemaCorporativoResource {
     @APIResponse(responseCode = "409", ref = "conflict")
     @APIResponse(responseCode = "500", ref = "internalError")
     @APIResponse(responseCode = "503", ref = "serviceUnavailable")
-    public ApiResponse<ClassificacaoArquiteturalEntity> classificar(ClassificacaoArquiteturalRequest classificacaoRequest) {
-        classificarSistemaUseCase.classificar(classificacaoRequest);
+    public ApiResponse<ClassificacaoArquiteturalEntity> classificar(@PathParam("idSistema") Long idSistema,
+                                                                    ClassificacaoArquiteturalRequest classificacaoRequest) {
+        classificarSistemaUseCase.classificar(idSistema, classificacaoRequest);
         return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.PROCESSO_EXECUTADO_COM_SUCESSO);
     }
 
     @PUT
-    @Path("/atualizarClassificacao")
+    @Path("/{idSistema}/reclassificacao")
     @Transactional
     @Operation(description = "Atualização da classificação arquitetural de sistema corporativo",
             operationId = "SistemaCorporativo#atualizarClassificacao",
@@ -150,8 +151,8 @@ public class SistemaCorporativoResource {
     @APIResponse(responseCode = "409", ref = "conflict")
     @APIResponse(responseCode = "500", ref = "internalError")
     @APIResponse(responseCode = "503", ref = "serviceUnavailable")
-    public ApiResponse<ClassificacaoArquiteturalEntity> atualizarClassificacao(ClassificacaoArquiteturalRequest classificacaoRequest) {
-        classificarSistemaUseCase.atualizarClassificacao(classificacaoRequest);
+    public ApiResponse<ClassificacaoArquiteturalEntity> atualizarClassificacao(Long idSistema, ClassificacaoArquiteturalRequest classificacaoRequest) {
+        classificarSistemaUseCase.atualizarClassificacao(idSistema, classificacaoRequest);
         return new ApiResponse<>(null, Response.Status.CREATED.getStatusCode(), MensagensPadrao.PROCESSO_EXECUTADO_COM_SUCESSO);
     }
 
