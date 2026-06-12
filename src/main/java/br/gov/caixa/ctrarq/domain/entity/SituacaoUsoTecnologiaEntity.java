@@ -16,7 +16,7 @@ public class SituacaoUsoTecnologiaEntity {
 
     public SituacaoUsoTecnologiaEntity() {}
 
-    public SituacaoUsoTecnologiaEntity(String descricao) {
+    public SituacaoUsoTecnologiaEntity(Integer id, String descricao) {
         this.descricao = descricao;
     }
 
