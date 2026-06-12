@@ -60,7 +60,7 @@ public class ClassificarSistemaUseCase {
         classificacaoRepository.registrar(
                 ClassificacaoArquiteturalMapper.toEntity(classificacaoRequest, sistema.get(), arquitetura.get(), nivelAderencia.get()));
 
-        sistema.get().setCodigoArquitetura(arquitetura.get());
+        sistema.get().setArquitetura(arquitetura.get());
         sistema.get().setDataAtualizacao(LocalDateTime.now());
     }
 
@@ -91,7 +91,7 @@ public class ClassificarSistemaUseCase {
         classificacaoRepository.registrar(
                 ClassificacaoArquiteturalMapper.toEntity(classificacaoRequest, sistema.get(), arquitetura.get(), nivelAderencia.get()));
 
-        sistema.get().setCodigoArquitetura(arquitetura.get());
+        sistema.get().setArquitetura(arquitetura.get());
         sistema.get().setDataAtualizacao(LocalDateTime.now());
     }
 }

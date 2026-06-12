@@ -104,7 +104,7 @@ public class SistemaCorporativoEntity {
         return arquitetura;
     }
 
-    public void setCodigoArquitetura(ArquiteturaReferenciaEntity arquitetura) {
+    public void setArquitetura(ArquiteturaReferenciaEntity arquitetura) {
         this.arquitetura = arquitetura;
     }
 
