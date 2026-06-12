@@ -5,4 +5,5 @@ public class ClassificacaoArquiteturalRequest {
     public Long idArquitetura;
     public Integer idNivelAderencia;
     public String justificativa;
+    public String responsavelAvaliacao;
 }
